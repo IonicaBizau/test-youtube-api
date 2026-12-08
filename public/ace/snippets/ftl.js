@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/ftl', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/ftl', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "ftl";
+exports.snippetText = "";
+exports.scope = "ftl";
+
 });

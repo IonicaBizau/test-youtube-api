@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/mysql', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/mysql', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "mysql";
+exports.snippetText = "";
+exports.scope = "mysql";
+
 });

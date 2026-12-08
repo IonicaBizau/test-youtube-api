@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/protobuf', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/protobuf', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "protobuf";
+exports.snippetText = "";
+exports.scope = "protobuf";
+
 });

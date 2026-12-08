@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/apache_conf', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/apache_conf', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "apache_conf";
+exports.snippetText = "";
+exports.scope = "apache_conf";
+
 });

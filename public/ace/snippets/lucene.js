@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/lucene', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/lucene', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "lucene";
+exports.snippetText = "";
+exports.scope = "lucene";
+
 });

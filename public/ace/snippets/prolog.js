@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/prolog', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/prolog', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "prolog";
+exports.snippetText = "";
+exports.scope = "prolog";
+
 });

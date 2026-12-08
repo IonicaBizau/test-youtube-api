@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/batchfile', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/batchfile', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "batchfile";
+exports.snippetText = "";
+exports.scope = "batchfile";
+
 });

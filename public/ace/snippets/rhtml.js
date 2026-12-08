@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/rhtml', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/rhtml', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "rhtml";
+exports.snippetText = "";
+exports.scope = "rhtml";
+
 });

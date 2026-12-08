@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/lisp', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/lisp', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "lisp";
+exports.snippetText = "";
+exports.scope = "lisp";
+
 });

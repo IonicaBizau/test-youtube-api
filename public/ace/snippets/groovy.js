@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/groovy', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/groovy', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "groovy";
+exports.snippetText = "";
+exports.scope = "groovy";
+
 });

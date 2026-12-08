@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/verilog', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/verilog', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "verilog";
+exports.snippetText = "";
+exports.scope = "verilog";
+
 });

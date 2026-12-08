@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/julia', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/julia', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "julia";
+exports.snippetText = "";
+exports.scope = "julia";
+
 });

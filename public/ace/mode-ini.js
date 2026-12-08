@@ -1,5 +1,3 @@
-'use strict';
-
 /* ***** BEGIN LICENSE BLOCK *****
  * Distributed under the BSD license:
  *
@@ -30,149 +28,158 @@
  *
  * ***** END LICENSE BLOCK ***** */
 
-define('ace/mode/ini', ['require', 'exports', 'module', 'ace/lib/oop', 'ace/mode/text', 'ace/tokenizer', 'ace/mode/ini_highlight_rules', 'ace/mode/folding/ini'], function (require, exports, module) {
+define('ace/mode/ini', ['require', 'exports', 'module' , 'ace/lib/oop', 'ace/mode/text', 'ace/tokenizer', 'ace/mode/ini_highlight_rules', 'ace/mode/folding/ini'], function(require, exports, module) {
 
-    var oop = require("../lib/oop");
-    var TextMode = require("./text").Mode;
-    var Tokenizer = require("../tokenizer").Tokenizer;
-    var IniHighlightRules = require("./ini_highlight_rules").IniHighlightRules;
-    var FoldMode = require("./folding/ini").FoldMode;
 
-    var Mode = function Mode() {
-        this.HighlightRules = IniHighlightRules;
-        this.foldingRules = new FoldMode();
-    };
-    oop.inherits(Mode, TextMode);
+var oop = require("../lib/oop");
+var TextMode = require("./text").Mode;
+var Tokenizer = require("../tokenizer").Tokenizer;
+var IniHighlightRules = require("./ini_highlight_rules").IniHighlightRules;
+var FoldMode = require("./folding/ini").FoldMode;
 
-    (function () {
-        this.lineCommentStart = ";";
-        this.blockComment = { start: "/*", end: "*/" };
-        this.$id = "ace/mode/ini";
-    }).call(Mode.prototype);
+var Mode = function() {
+    this.HighlightRules = IniHighlightRules;
+    this.foldingRules = new FoldMode();
+};
+oop.inherits(Mode, TextMode);
 
-    exports.Mode = Mode;
+(function() {
+    this.lineCommentStart = ";";
+    this.blockComment = {start: "/*", end: "*/"};
+    this.$id = "ace/mode/ini";
+}).call(Mode.prototype);
+
+exports.Mode = Mode;
 });
 
-define('ace/mode/ini_highlight_rules', ['require', 'exports', 'module', 'ace/lib/oop', 'ace/mode/text_highlight_rules'], function (require, exports, module) {
+define('ace/mode/ini_highlight_rules', ['require', 'exports', 'module' , 'ace/lib/oop', 'ace/mode/text_highlight_rules'], function(require, exports, module) {
 
-    var oop = require("../lib/oop");
-    var TextHighlightRules = require("./text_highlight_rules").TextHighlightRules;
 
-    var escapeRe = "\\\\(?:[\\\\0abtrn;#=:]|x[a-fA-F\\d]{4})";
+var oop = require("../lib/oop");
+var TextHighlightRules = require("./text_highlight_rules").TextHighlightRules;
 
-    var IniHighlightRules = function IniHighlightRules() {
-        this.$rules = {
-            start: [{
-                token: 'punctuation.definition.comment.ini',
-                regex: '#.*',
-                push_: [{
-                    token: 'comment.line.number-sign.ini',
-                    regex: '$|^',
-                    next: 'pop'
-                }, {
-                    defaultToken: 'comment.line.number-sign.ini'
-                }]
+var escapeRe = "\\\\(?:[\\\\0abtrn;#=:]|x[a-fA-F\\d]{4})";
+
+var IniHighlightRules = function() {
+    this.$rules = {
+        start: [{
+            token: 'punctuation.definition.comment.ini',
+            regex: '#.*',
+            push_: [{
+                token: 'comment.line.number-sign.ini',
+                regex: '$|^',
+                next: 'pop'
             }, {
-                token: 'punctuation.definition.comment.ini',
-                regex: ';.*',
-                push_: [{
-                    token: 'comment.line.semicolon.ini',
-                    regex: '$|^',
-                    next: 'pop'
-                }, {
-                    defaultToken: 'comment.line.semicolon.ini'
-                }]
-            }, {
-                token: ['keyword.other.definition.ini', 'text', 'punctuation.separator.key-value.ini'],
-                regex: '\\b([a-zA-Z0-9_.-]+)\\b(\\s*)(=)'
-            }, {
-                token: ['punctuation.definition.entity.ini', 'constant.section.group-title.ini', 'punctuation.definition.entity.ini'],
-                regex: '^(\\[)(.*?)(\\])'
-            }, {
-                token: 'punctuation.definition.string.begin.ini',
-                regex: "'",
-                push: [{
-                    token: 'punctuation.definition.string.end.ini',
-                    regex: "'",
-                    next: 'pop'
-                }, {
-                    token: "constant.language.escape",
-                    regex: escapeRe
-                }, {
-                    defaultToken: 'string.quoted.single.ini'
-                }]
-            }, {
-                token: 'punctuation.definition.string.begin.ini',
-                regex: '"',
-                push: [{
-                    token: "constant.language.escape",
-                    regex: escapeRe
-                }, {
-                    token: 'punctuation.definition.string.end.ini',
-                    regex: '"',
-                    next: 'pop'
-                }, {
-                    defaultToken: 'string.quoted.double.ini'
-                }]
+                defaultToken: 'comment.line.number-sign.ini'
             }]
-        };
-
-        this.normalizeRules();
+        }, {
+            token: 'punctuation.definition.comment.ini',
+            regex: ';.*',
+            push_: [{
+                token: 'comment.line.semicolon.ini',
+                regex: '$|^',
+                next: 'pop'
+            }, {
+                defaultToken: 'comment.line.semicolon.ini'
+            }]
+        }, {
+            token: ['keyword.other.definition.ini', 'text', 'punctuation.separator.key-value.ini'],
+            regex: '\\b([a-zA-Z0-9_.-]+)\\b(\\s*)(=)'
+        }, {
+            token: ['punctuation.definition.entity.ini', 'constant.section.group-title.ini', 'punctuation.definition.entity.ini'],
+            regex: '^(\\[)(.*?)(\\])'
+        }, {
+            token: 'punctuation.definition.string.begin.ini',
+            regex: "'",
+            push: [{
+                token: 'punctuation.definition.string.end.ini',
+                regex: "'",
+                next: 'pop'
+            }, {
+                token: "constant.language.escape",
+                regex: escapeRe
+            }, {
+                defaultToken: 'string.quoted.single.ini'
+            }]
+        }, {
+            token: 'punctuation.definition.string.begin.ini',
+            regex: '"',
+            push: [{
+                token: "constant.language.escape",
+                regex: escapeRe
+            }, {
+                token: 'punctuation.definition.string.end.ini',
+                regex: '"',
+                next: 'pop'
+            }, {
+                defaultToken: 'string.quoted.double.ini'
+            }]
+        }]
     };
 
-    IniHighlightRules.metaData = {
-        fileTypes: ['ini', 'conf'],
-        keyEquivalent: '^~I',
-        name: 'Ini',
-        scopeName: 'source.ini'
-    };
+    this.normalizeRules();
+};
 
-    oop.inherits(IniHighlightRules, TextHighlightRules);
+IniHighlightRules.metaData = {
+    fileTypes: ['ini', 'conf'],
+    keyEquivalent: '^~I',
+    name: 'Ini',
+    scopeName: 'source.ini'
+};
 
-    exports.IniHighlightRules = IniHighlightRules;
+
+oop.inherits(IniHighlightRules, TextHighlightRules);
+
+exports.IniHighlightRules = IniHighlightRules;
 });
 
-define('ace/mode/folding/ini', ['require', 'exports', 'module', 'ace/lib/oop', 'ace/range', 'ace/mode/folding/fold_mode'], function (require, exports, module) {
+define('ace/mode/folding/ini', ['require', 'exports', 'module' , 'ace/lib/oop', 'ace/range', 'ace/mode/folding/fold_mode'], function(require, exports, module) {
 
-    var oop = require("../../lib/oop");
-    var Range = require("../../range").Range;
-    var BaseFoldMode = require("./fold_mode").FoldMode;
 
-    var FoldMode = exports.FoldMode = function () {};
-    oop.inherits(FoldMode, BaseFoldMode);
+var oop = require("../../lib/oop");
+var Range = require("../../range").Range;
+var BaseFoldMode = require("./fold_mode").FoldMode;
 
-    (function () {
+var FoldMode = exports.FoldMode = function() {
+};
+oop.inherits(FoldMode, BaseFoldMode);
 
-        this.foldingStartMarker = /^\s*\[([^\])]*)]\s*(?:$|[;#])/;
+(function() {
 
-        this.getFoldWidgetRange = function (session, foldStyle, row) {
-            var re = this.foldingStartMarker;
-            var line = session.getLine(row);
+    this.foldingStartMarker = /^\s*\[([^\])]*)]\s*(?:$|[;#])/;
 
-            var m = line.match(re);
+    this.getFoldWidgetRange = function(session, foldStyle, row) {
+        var re = this.foldingStartMarker;
+        var line = session.getLine(row);
+        
+        var m = line.match(re);
+        
+        if (!m) return;
+        
+        var startName = m[1] + ".";
+        
+        var startColumn = line.length;
+        var maxRow = session.getLength();
+        var startRow = row;
+        var endRow = row;
 
-            if (!m) return;
+        while (++row < maxRow) {
+            line = session.getLine(row);
+            if (/^\s*$/.test(line))
+                continue;
+            m = line.match(re);
+            if (m && m[1].lastIndexOf(startName, 0) !== 0)
+                break;
 
-            var startName = m[1] + ".";
+            endRow = row;
+        }
 
-            var startColumn = line.length;
-            var maxRow = session.getLength();
-            var startRow = row;
-            var endRow = row;
+        if (endRow > startRow) {
+            var endColumn = session.getLine(endRow).length;
+            return new Range(startRow, startColumn, endRow, endColumn);
+        }
+    };
 
-            while (++row < maxRow) {
-                line = session.getLine(row);
-                if (/^\s*$/.test(line)) continue;
-                m = line.match(re);
-                if (m && m[1].lastIndexOf(startName, 0) !== 0) break;
+}).call(FoldMode.prototype);
 
-                endRow = row;
-            }
-
-            if (endRow > startRow) {
-                var endColumn = session.getLine(endRow).length;
-                return new Range(startRow, startColumn, endRow, endColumn);
-            }
-        };
-    }).call(FoldMode.prototype);
 });

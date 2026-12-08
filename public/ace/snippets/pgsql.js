@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/pgsql', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/pgsql', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "pgsql";
+exports.snippetText = "";
+exports.scope = "pgsql";
+
 });

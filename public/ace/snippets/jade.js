@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/jade', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/jade', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "jade";
+exports.snippetText = "";
+exports.scope = "jade";
+
 });

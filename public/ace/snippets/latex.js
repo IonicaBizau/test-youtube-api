@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/latex', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/latex', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "latex";
+exports.snippetText = "";
+exports.scope = "latex";
+
 });

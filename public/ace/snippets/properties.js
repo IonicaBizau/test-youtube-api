@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/properties', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/properties', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "properties";
+exports.snippetText = "";
+exports.scope = "properties";
+
 });

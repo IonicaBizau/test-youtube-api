@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/sass', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/sass', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "sass";
+exports.snippetText = "";
+exports.scope = "sass";
+
 });

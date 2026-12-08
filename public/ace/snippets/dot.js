@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/dot', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/dot', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "dot";
+exports.snippetText = "";
+exports.scope = "dot";
+
 });

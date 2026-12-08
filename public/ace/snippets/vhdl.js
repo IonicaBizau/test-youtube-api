@@ -1,7 +1,7 @@
-'use strict';
+define('ace/snippets/vhdl', ['require', 'exports', 'module' ], function(require, exports, module) {
 
-define('ace/snippets/vhdl', ['require', 'exports', 'module'], function (require, exports, module) {
 
-  exports.snippetText = "";
-  exports.scope = "vhdl";
+exports.snippetText = "";
+exports.scope = "vhdl";
+
 });
